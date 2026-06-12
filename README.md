@@ -121,3 +121,109 @@ Before you submit your solution, you need to save your progress with git.
 4. When you are ready to submit, click the ***Load Lab: Object Oriented Programming (OOP)- Part 2- Cash Register*** button in Canvas to launch CodeGrade.
   * Click on + Create Submission. Connect your repository for this lab.
   * For additional information on submitting assignments in CodeGrade: [Getting Started in Canvas](https://help.codegrade.com/for-students/getting-started/getting-started-in-canvas).
+
+---
+
+## Implementation Complete ✓
+
+### Overview
+The CashRegister class has been successfully implemented with all required functionality to simulate a cash register system for an e-commerce platform.
+
+### Features Implemented
+
+#### Class Attributes
+- **discount**: Optional discount percentage (0-100). Defaults to 0 if not provided.
+- **total**: Running total of all items added to the register. Initialized to 0.
+- **items**: List of all items added to the register. Initialized as empty list.
+- **previous_transactions**: Record of all transactions for audit/void purposes. Initialized as empty list.
+
+#### Key Methods
+
+**`__init__(discount=0)`**
+- Initializes the cash register with an optional discount parameter
+- Allows user input or defaults to 0
+- Sets up empty lists for items and transactions
+
+**`add_item(item, price, quantity=1)`**
+- Adds items to the register with flexible quantity support
+- Updates the running total (price × quantity)
+- Records items in the items list (duplicated by quantity)
+- Stores transaction details including item name, price, and quantity
+
+**`apply_discount()`**
+- Applies the discount percentage to the current total
+- Prints success message with the new total
+- Returns error message if no transactions exist or discount is 0
+- Formula: `new_total = total × (1 - discount/100)`
+
+**`void_last_transaction()`**
+- Removes the most recent transaction from the register
+- Updates total to reflect removed item(s)
+- Removes items from the items list
+- Prints error message if no transactions exist
+
+#### Discount Property Validation
+- Ensures discount value is an integer
+- Validates discount is between 0-100 inclusive
+- Prints "Not valid discount" if validation fails
+
+### Test Results
+All 14 unit tests pass successfully:
+
+```
+============================= test session starts =============================
+CashRegister in cash_register.py takes one optional argument, a discount, on initialization. PASSED [  7%]
+CashRegister in cash_register.py sets an instance variable total to zero on initialization. PASSED [ 14%]
+CashRegister in cash_register.py sets an instance variable items to empty list on initialization. PASSED [ 21%]
+CashRegister in cash_register.py accepts a title and a price and increases the total. PASSED [ 28%]
+CashRegister in cash_register.py also accepts an optional quantity. PASSED [ 35%]
+CashRegister in cash_register.py doesn"t forget about the previous total PASSED [ 42%]
+CashRegister in cash_register.py applies the discount to the total price. PASSED [ 50%]
+CashRegister in cash_register.py prints success message with updated total PASSED [ 57%]
+CashRegister in cash_register.py reduces the total PASSED                [ 64%]
+CashRegister in cash_register.py prints a string error message that there is no discount to apply PASSED [ 71%]
+CashRegister in cash_register.py returns an array containing all items that have been added PASSED [ 78%]
+CashRegister in cash_register.py returns an array containing all items that have been added, including multiples PASSED [ 85%]
+CashRegister in cash_register.py subtracts the last item from the total PASSED [ 92%]
+CashRegister in cash_register.py returns the total to 0.0 if all items have been removed PASSED [100%]
+
+============================= 14 passed in 0.06s ==============================
+```
+
+### Code Quality Features
+- **Comprehensive Docstrings**: Each method includes clear documentation of purpose, parameters, and behavior
+- **Property Validation**: Discount property includes getter/setter with input validation
+- **Error Handling**: Appropriate error messages for invalid operations
+- **Clean Architecture**: Well-organized code with clear separation of concerns
+- **Transaction History**: Maintains audit trail of all transactions for void operations
+
+### Example Usage
+
+```python
+# Create a register with 20% discount
+register = CashRegister(20)
+
+# Add items
+register.add_item("MacBook Air", 1000)
+register.add_item("USB Cable", 15, 2)  # Add 2 cables
+
+# Check totals
+print(register.total)    # Output: 1030
+print(register.items)    # Output: ['MacBook Air', 'USB Cable', 'USB Cable']
+
+# Apply discount
+register.apply_discount()  # Applies 20% discount
+# Output: After the discount, the total comes to $824.
+
+# Void last transaction if needed
+register.void_last_transaction()
+```
+
+### Development Process
+- **Feature Branch**: Created `feature/implement-cash-register` for development
+- **Version Control**: Code committed and merged to main branch
+- **Testing**: All tests passing before deployment
+- **Documentation**: Complete code comments and README updates
+
+### Files Modified
+- [lib/cash_register.py](lib/cash_register.py): Complete CashRegister class implementation (122 lines added)
